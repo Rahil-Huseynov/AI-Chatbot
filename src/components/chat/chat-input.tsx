@@ -34,14 +34,14 @@ export function ChatInput({
   const canSend = message.trim().length > 0 && !disabled
 
   return (
-    <div className="px-6 pb-6 pt-2">
-      <div className="flex items-center gap-3 rounded-full bg-background dark:bg-[#1e1e1e] border border-border px-5 py-3.5 shadow-sm">
+    <div className="px-3 sm:px-6 pb-4 sm:pb-6 pt-2">
+      <div className="flex items-center gap-2 sm:gap-3 rounded-full bg-background dark:bg-[#1e1e1e] border border-border px-3 sm:px-5 py-2.5 sm:py-3.5 shadow-sm">
         <button
           type="button"
-          className="flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0"
           aria-label="Voice input"
         >
-          <Mic className="size-5" />
+          <Mic className="size-4 sm:size-5" />
         </button>
 
         <input
@@ -52,7 +52,7 @@ export function ChatInput({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={disabled}
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Message input"
         />
 
@@ -61,14 +61,14 @@ export function ChatInput({
           onClick={handleSubmit}
           disabled={!canSend}
           className={cn(
-            'flex size-9 items-center justify-center rounded-full transition-all',
+            'flex size-8 sm:size-9 items-center justify-center rounded-full transition-all shrink-0',
             canSend
               ? 'bg-[#3b82f6] text-white hover:bg-[#3b82f6]/90'
               : 'bg-muted text-muted-foreground'
           )}
           aria-label="Send message"
         >
-          <Send className="size-4" />
+          <Send className="size-3.5 sm:size-4" />
         </button>
       </div>
     </div>

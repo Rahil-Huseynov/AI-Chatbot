@@ -56,32 +56,32 @@ function formatContent(content: string) {
 export function ChatMessage({ message, isTyping, onRefresh }: ChatMessageProps) {
   const isUser = message.role === 'user'
 
-  if (isUser) {
+if (isUser) {
     return (
       <div className="flex justify-end mb-4">
-        <div className="flex items-start gap-2">
-          <button className="mt-2 p-1.5 border border-[#FFFFFF]/2 p-2 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors">
+        <div className="flex items-start gap-2 max-w-[90%] sm:max-w-[80%]">
+          <button className="hidden sm:flex mt-2 p-1.5 border border-[#FFFFFF]/2 p-2 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors">
             <SquarePen className="size-4" />
           </button>
 
-          <div className="flex items-center gap-2 bg-[#1E1E1E] border border-[#FFFFFF]/2 text-white px-4 py-2.5 rounded-2xl rounded-tr-md max-w-md">
-            <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-orange-400 to-red-500">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <div className="flex items-center gap-2 bg-[#1E1E1E] border border-[#FFFFFF]/2 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl rounded-tr-md">
+            <div className="flex size-6 sm:size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-orange-400 to-red-500">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="sm:w-4 sm:h-4">
                 <circle cx="12" cy="8" r="4" fill="white" />
                 <path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20" stroke="white" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </div>
-            <p className="text-sm">{message.content}</p>
+            <p className="text-xs sm:text-sm">{message.content}</p>
           </div>
         </div>
       </div>
     )
   }
 
-  return (
-    <div className="flex mb-6">
-      <div className="flex items-center gap-3 flex-1">
-        <div className="flex-1 max-w-2xl border border-[#FFFFFF]/2 rounded-2xl bg-[#F3F3F3] p-4 text-left dark:bg-[#1e1e1e]">
+return (
+    <div className="flex flex-col sm:flex-row mb-6 gap-2 sm:gap-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 flex-1">
+        <div className="flex-1 w-full sm:max-w-2xl border border-[#FFFFFF]/2 rounded-2xl bg-[#F3F3F3] p-3 sm:p-4 text-left dark:bg-[#1e1e1e]">
           {isTyping ? (
             <div className="flex items-center gap-1 py-2">
               <span className="size-2 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.3s]" />
@@ -89,15 +89,15 @@ export function ChatMessage({ message, isTyping, onRefresh }: ChatMessageProps) 
               <span className="size-2 animate-bounce rounded-full bg-muted-foreground" />
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               <div className="flex items-center gap-2">
-                <LogoIcon className="w-[40px] h-[40px]" />
-                <span className="font-medium text-sm">What is UI/UX Design?</span>
+                <LogoIcon className="w-[28px] h-[28px] sm:w-[40px] sm:h-[40px]" />
+                <span className="font-medium text-xs sm:text-sm">What is UI/UX Design?</span>
               </div>
 
               <div className="w-full h-px bg-[#FFFFFF]/40"></div>
 
-              <div className="text-sm leading-relaxed space-y-3 text-foreground/90">
+              <div className="text-xs sm:text-sm leading-relaxed space-y-2 sm:space-y-3 text-foreground/90">
                 {message.content.split('\n\n').map((paragraph, idx) => {
                   if (paragraph.startsWith('• ')) {
                     return (
@@ -115,25 +115,25 @@ export function ChatMessage({ message, isTyping, onRefresh }: ChatMessageProps) 
         </div>
 
         {!isTyping && (
-          <div className="flex flex-col gap-2 shrink-0 border border-[#FFFFFF]/2 rounded-2xl bg-[#F3F3F3] p-4 text-left dark:bg-[#1e1e1e]">
+          <div className="flex flex-row sm:flex-col gap-1 sm:gap-2 shrink-0 border border-[#FFFFFF]/2 rounded-xl sm:rounded-2xl bg-[#F3F3F3] p-2 sm:p-4 text-left dark:bg-[#1e1e1e]">
             <button
               onClick={onRefresh}
-              className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Refresh response"
             >
-              <RefreshCw className="size-4" />
+              <RefreshCw className="size-3.5 sm:size-4" />
             </button>
-            <button className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Like">
-              <ThumbsUp className="size-4" />
+            <button className="p-1.5 sm:p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Like">
+              <ThumbsUp className="size-3.5 sm:size-4" />
             </button>
-            <button className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Dislike">
-              <ThumbsDown className="size-4" />
+            <button className="p-1.5 sm:p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Dislike">
+              <ThumbsDown className="size-3.5 sm:size-4" />
             </button>
-            <button className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Dislike">
-              <Clipboard className="size-4" />
+            <button className="p-1.5 sm:p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Copy">
+              <Clipboard className="size-3.5 sm:size-4" />
             </button>
-            <button className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Read aloud">
-              <Volume2 className="size-4" />
+            <button className="p-1.5 sm:p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" aria-label="Read aloud">
+              <Volume2 className="size-3.5 sm:size-4" />
             </button>
           </div>
         )}

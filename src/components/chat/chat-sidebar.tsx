@@ -13,7 +13,7 @@ export function ChatSidebar({
   onNewChat,
 }: ChatSidebarProps) {
   return (
-    <aside className="flex h-full w-16 flex-col items-center py-4 ml-4 gap-2 border-r bg-[#F3F3F3] dark:bg-[#141414] rounded-full">
+    <aside className="flex h-full w-16 flex-col items-center py-4 ml-2 md:ml-4 gap-2 border-r bg-[#F3F3F3] dark:bg-[#141414] rounded-3xl md:rounded-full">
       <div className="flex size-12 items-center justify-center">
         <svg
           width="32"

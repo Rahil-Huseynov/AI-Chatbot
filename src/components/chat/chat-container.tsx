@@ -5,7 +5,7 @@ import { ChatInput } from './chat-input'
 import { SuggestionCard } from './suggestion-card'
 import { SettingsModal } from './settings-modal'
 import { HistoryPanel, type ChatHistory } from './history-panel'
-import { ImageIcon, Lightbulb, Eye } from 'lucide-react'
+import { ImageIcon, Lightbulb, Eye, Menu, X } from 'lucide-react'
 
 type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -28,18 +28,18 @@ const BOT_RESPONSES = [
 const SUGGESTIONS = [
   {
     text: 'Create an image for my presentation',
-    icon: <ImageIcon className="size-4 text-white" />,
-    iconColor: 'bg-[#3b82f6]',
+    icon: <ImageIcon color='#3b82f6' className="size-4 text-white" />,
+    iconColor: 'border-[#1E1E1E] bg-[#1E1E1E] h-[50px] w-[50px]',
   },
   {
     text: "What to do with kids' art",
-    icon: <Lightbulb className="size-4 text-white" />,
-    iconColor: 'bg-[#f59e0b]',
+    icon: <Lightbulb color='#f59e0b' className="size-4 text-white" />,
+    iconColor: 'border-[#1E1E1E] bg-[#1E1E1E] h-[50px] w-[50px]',
   },
   {
     text: 'Find the decade that a photo is from',
-    icon: <Eye className="size-4 text-white" />,
-    iconColor: 'bg-[#10b981]',
+    icon: <Eye color='#10b981' className="size-4 text-white" />,
+    iconColor: 'border-[#1E1E1E] bg-[#1E1E1E] h-[50px] w-[50px] ',
   },
 ]
 
@@ -49,6 +49,7 @@ export function ChatContainer() {
   const [theme, setTheme] = useState<ThemeMode>('dark')
   const [activePage, setActivePage] = useState<'home' | 'history' | 'settings'>('home')
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [chatHistory, setChatHistory] = useState<ChatHistory[]>([
     {
       id: '1',
@@ -173,15 +174,45 @@ export function ChatContainer() {
     }
   }, [messages])
 
-  return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#FFFFFF] dark:bg-[#0a0a0a] gap-4 p-4">
-      <ChatSidebar
-        activePage={activePage}
-        onNavigate={handleNavigate}
-        onNewChat={handleNewChat}
-      />
+return (
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-[#FFFFFF] dark:bg-[#0a0a0a] gap-0 md:gap-4 p-0 md:p-4">
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        className="fixed top-3 left-3 z-50 flex md:hidden size-10 items-center justify-center rounded-full bg-[#1e1e1e] text-white shadow-lg"
+        aria-label="Toggle menu"
+      >
+        {isMobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+      </button>
 
-      <main className="flex flex-1 flex-col overflow-hidden rounded-l-3xl bg-[#F3F3F3] dark:bg-[#141414] shadow-xl m-2 ml-0">
+      {/* Mobile Overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar - Hidden on mobile, shown when menu is open */}
+      <div className={`
+        fixed md:relative z-40 h-full
+        transition-transform duration-300 ease-in-out
+        ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}>
+        <ChatSidebar
+          activePage={activePage}
+          onNavigate={(page) => {
+            handleNavigate(page)
+            setIsMobileMenuOpen(false)
+          }}
+          onNewChat={() => {
+            handleNewChat()
+            setIsMobileMenuOpen(false)
+          }}
+        />
+      </div>
+
+      <main className="flex flex-1 flex-col overflow-hidden rounded-none md:rounded-l-3xl bg-[#F3F3F3] dark:bg-[#141414] shadow-xl ml-0">
         {activePage === 'history' ? (
           <HistoryPanel
             history={chatHistory}
@@ -192,20 +223,20 @@ export function ChatContainer() {
           <>
             <div className="flex-1 overflow-hidden">
               {messages.length === 0 ? (
-                <div className="flex h-full flex-col px-8 py-8">
-                  <div className="mb-8">
-                    <h1 className="text-3xl font-bold">
-                      <span className="gradient-text text-[48px] bg-gradient-to-r from-[#e74c3c] to-[#c0392b] bg-clip-text text-transparent">
+                <div className="flex h-full flex-col px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8 pt-16 md:pt-8 overflow-auto">
+                  <div className="mb-4 md:mb-8">
+                    <h1 className="text-2xl sm:text-3xl font-bold">
+                      <span className="gradient-text text-[24px] sm:text-[32px] md:text-[48px] bg-gradient-to-r from-[#e74c3c] to-[#c0392b] bg-clip-text text-transparent">
                         Hi Milano Cherry
                       </span>
                     </h1>
-                    <p className="mt-2 text-[40px] text-muted-foreground">
+                    <p className="mt-1 md:mt-2 text-[18px] sm:text-[24px] md:text-[40px] text-muted-foreground leading-tight">
                       How can i help you today
                     </p>
                   </div>
 
-                  <div className="flex flex-1 items-center gap-[24px] -mt-[40px]">
-                    <div className="flex gap-[24px]">
+                  <div className="flex flex-col lg:flex-row flex-1 items-center gap-4 md:gap-6 lg:gap-[24px] lg:-mt-[40px]">
+                    <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 md:gap-4 lg:gap-[24px] w-full lg:w-auto">
                       {SUGGESTIONS.map((suggestion, index) => (
                         <SuggestionCard
                           key={index}
@@ -217,13 +248,13 @@ export function ChatContainer() {
                       ))}
                     </div>
 
-                    <div className="ml-auto">
-                      <img src='/robot.png' className="w-[383px] h-[453px]" />
+                    <div className="hidden sm:block lg:ml-auto xl:-mt-10">
+                      <img src='/robot.png' className="w-[180px] h-[213px] md:w-[280px] md:h-[331px] lg:w-[383px] lg:h-[453px] object-contain" alt="Robot mascot" />
                     </div>
                   </div>
                 </div>
               ) : (
-                <div ref={scrollRef} className="h-full overflow-auto px-8 py-8">
+                <div ref={scrollRef} className="h-full overflow-auto px-3 sm:px-6 md:px-8 py-4 md:py-8 pt-16 md:pt-8">
                   <div className="mx-auto w-full max-w-4xl">
                     {messages.map((message) => (
                       <ChatMessage 
